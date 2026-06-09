@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDR — Non-Action Fantasy & Hybrid Thriller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --paper: #f5f0e8;
+    --paper-dark: #ede8dc;
+    --accent: #c4421a;
+    --accent-soft: #e8b89e;
+    --muted: #7a6e62;
+    --rule: #cdc5b5;
+    --highlight: #f0e6d0;
+    --green: #2d6a4f;
+    --blue: #1e4d7a;
+    --blue-bg: #e8f0f8;
+    --red-bg: #fde8e4;
+    --green-bg: #e8f4ec;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: 'DDR';
+    position: absolute;
+    right: -20px; top: -20px;
+    font-family: 'Fraunces', serif;
+    font-size: 220px; font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none; user-select: none;
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+  .header-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 16px; }
+  .header-title { font-family: 'Fraunces', serif; font-size: clamp(26px, 4vw, 38px); font-weight: 300; line-height: 1.25; margin-bottom: 10px; }
+  .header-title em { font-style: italic; color: var(--accent-soft); }
+  .header-sub { font-size: 13px; color: rgba(245,240,232,0.55); font-family: 'DM Mono', monospace; letter-spacing: 0.04em; }
+  .header-meta { display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.4); }
+  .meta-value { font-size: 13px; color: rgba(245,240,232,0.85); }
+
+  /* LAYOUT */
+  .page { max-width: 900px; margin: 0 auto; padding: 0 48px 80px; }
+
+  /* SECTION */
+  .section { margin-top: 60px; }
+  .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1.5px solid var(--rule); }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; flex-shrink: 0; }
+  .section-title { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 300; }
+
+  /* PURPOSE */
+  .purpose-box { border-left: 3px solid var(--accent); background: var(--highlight); padding: 24px 28px; margin: 40px 0 0; }
+  .purpose-box .box-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .purpose-box p { font-size: 14.5px; line-height: 1.9; }
+
+  /* SELECTED TITLES */
+  .titles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+  @media (max-width: 640px) { .titles-grid { grid-template-columns: 1fr 1fr; } }
+  .title-badge { background: var(--ink); color: var(--paper); padding: 12px 14px; }
+  .title-badge .tb-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 6px; }
+  .title-badge .tb-name { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; line-height: 1.4; }
+
+  /* INSIGHT BLOCK */
+  .insight-block { margin-top: 28px; display: flex; flex-direction: column; gap: 20px; }
+  .insight-item { border: 1px solid var(--rule); }
+  .insight-item-head { background: var(--paper-dark); padding: 14px 20px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--rule); }
+  .insight-item-head .item-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.1em; }
+  .insight-item-head .item-title { font-size: 14.5px; font-weight: 600; }
+  .insight-item-body { padding: 18px 20px; font-size: 13.5px; line-height: 1.85; color: #333; }
+  .insight-item-body p + p { margin-top: 10px; }
+  .insight-item-body .case-note { margin-top: 12px; background: var(--highlight); padding: 10px 14px; font-size: 12.5px; color: var(--muted); border-left: 2px solid var(--accent-soft); line-height: 1.75; }
+  .insight-item-body .case-note strong { color: var(--ink); }
+
+  /* QUOTE PULL */
+  .pull-quote { margin: 16px 0; padding: 16px 22px; border-left: 3px solid var(--accent); background: var(--paper-dark); font-family: 'Fraunces', serif; font-style: italic; font-size: 15px; line-height: 1.75; color: var(--ink); }
+  .pull-quote .quote-attr { display: block; margin-top: 8px; font-family: 'DM Mono', monospace; font-style: normal; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* DUO RELATIONSHIP */
+  .duo-section { margin-top: 32px; border: 1.5px solid var(--rule); overflow: hidden; }
+  .duo-head { background: var(--ink); color: var(--paper); padding: 18px 24px; }
+  .duo-head-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 6px; }
+  .duo-head-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; font-style: italic; }
+  .duo-body { padding: 24px; }
+  .duo-body p { font-size: 13.5px; line-height: 1.9; margin-bottom: 18px; }
+  .duo-examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 4px; }
+  @media (max-width: 640px) { .duo-examples { grid-template-columns: 1fr; } }
+  .duo-example { background: var(--paper-dark); border: 1px solid var(--rule); padding: 14px 16px; }
+  .duo-example .ex-title { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .duo-example .ex-pair { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 8px; }
+  .duo-example .ex-desc { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .duo-mechanics { margin-top: 20px; background: var(--highlight); padding: 16px 20px; }
+  .duo-mechanics .mech-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .duo-mechanics ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .duo-mechanics ul li { font-size: 13px; padding-left: 16px; position: relative; line-height: 1.7; }
+  .duo-mechanics ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-family: 'DM Mono', monospace; font-size: 11px; top: 3px; }
+
+  /* FAIL FACTOR */
+  .fail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  @media (max-width: 620px) { .fail-grid { grid-template-columns: 1fr; } }
+  .fail-col-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .fail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .fail-list li { font-size: 13px; padding-left: 20px; position: relative; line-height: 1.7; }
+  .fail-list.negative li::before { content: '✕'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 3px; }
+  .fail-list.positive li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-size: 12px; top: 2px; }
+  .fail-col { background: var(--paper-dark); border: 1px solid var(--rule); padding: 18px 20px; }
+  .fail-col.negative { border-top: 3px solid var(--accent); }
+  .fail-col.positive { border-top: 3px solid var(--green); }
+  .fail-case { margin-top: 20px; background: var(--red-bg); border: 1px solid #f0c0b0; border-left: 4px solid var(--accent); padding: 16px 20px; font-size: 13px; line-height: 1.8; }
+  .fail-case .case-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .success-case { margin-top: 16px; background: var(--green-bg); border: 1px solid #c0ddc8; border-left: 4px solid var(--green); padding: 16px 20px; font-size: 13px; line-height: 1.8; }
+  .success-case .case-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+
+  /* THEME BUCKET */
+  .bucket-block { margin-top: 32px; border: 1.5px solid var(--rule); overflow: hidden; }
+  .bucket-head { background: var(--ink); color: var(--paper); padding: 20px 28px; display: flex; align-items: baseline; gap: 16px; }
+  .bucket-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-soft); letter-spacing: 0.1em; flex-shrink: 0; }
+  .bucket-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; font-style: italic; }
+  .bucket-definition { padding: 20px 28px; background: var(--highlight); border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.9; }
+  .bucket-definition strong { font-weight: 600; }
+  .bucket-grid { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  @media (max-width: 580px) { .bucket-grid { grid-template-columns: 1fr; } }
+  .bucket-grid-col { padding: 20px 24px; }
+  .bucket-grid-col:first-child { border-right: 1px solid var(--rule); }
+  .bucket-col-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .bucket-grid-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .bucket-grid-col ul li { font-size: 13px; padding-left: 16px; position: relative; line-height: 1.7; }
+  .bucket-grid-col ul li::before { content: '·'; position: absolute; left: 3px; color: var(--accent); font-size: 16px; line-height: 1.35; }
+  .bucket-grid-col ul li .li-note { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; letter-spacing: 0.02em; }
+  .bucket-cases { padding: 20px 28px; border-bottom: 1px solid var(--rule); }
+  .bucket-cases-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .case-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .case-card { background: var(--paper-dark); border: 1px solid var(--rule); padding: 14px 16px; }
+  .case-card .cc-title { font-family: 'Fraunces', serif; font-style: italic; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .case-card .cc-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px; }
+  .case-card .cc-why { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .bucket-sourcing { padding: 16px 28px; background: var(--green-bg); }
+  .bucket-sourcing .src-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .bucket-sourcing ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .bucket-sourcing ul li { background: white; border: 1px solid #c0ddc8; font-size: 12.5px; padding: 4px 12px; color: var(--green); }
+
+  /* THRILLER-SPECIFIC STYLES */
+  .thriller-insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 28px; }
+  @media (max-width: 600px) { .thriller-insight-grid { grid-template-columns: 1fr; } }
+  .thriller-insight-item { border: 1px solid var(--rule); background: var(--paper-dark); padding: 16px 18px; }
+  .thriller-insight-item .ti-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .thriller-insight-item .ti-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
+  .thriller-insight-item .ti-body { font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+  .thriller-insight-item .ti-body p + p { margin-top: 8px; }
+
+  .suspense-vs-thriller { margin: 0 28px 20px; border: 1.5px solid var(--rule); overflow: hidden; }
+  .svt-head { background: var(--ink); color: var(--paper); padding: 14px 20px; }
+  .svt-head-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 4px; }
+  .svt-head-title { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 300; font-style: italic; }
+  .svt-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 580px) { .svt-grid { grid-template-columns: 1fr; } }
+  .svt-col { padding: 18px 20px; }
+  .svt-col:first-child { border-right: 1px solid var(--rule); }
+  .svt-col-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .svt-col-def { font-size: 13px; font-style: italic; margin-bottom: 10px; line-height: 1.7; border-left: 2px solid var(--accent); padding-left: 10px; }
+  .svt-col ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .svt-col ul li { font-size: 12.5px; color: var(--muted); padding-left: 14px; position: relative; line-height: 1.6; }
+  .svt-col ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-family: 'DM Mono', monospace; font-size: 10px; top: 3px; }
+
+  .genre-strategy { margin: 0 28px 20px; border: 1px solid var(--rule); padding: 18px 20px; background: var(--blue-bg); }
+  .genre-strategy .gs-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  .genre-strategy p { font-size: 13px; line-height: 1.8; margin-bottom: 10px; }
+  .genre-strategy p:last-child { margin-bottom: 0; }
+
+  /* MARKET NOTES */
+  .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 0 28px 20px; }
+  .market-item { border: 1px solid var(--rule); background: var(--paper-dark); padding: 14px 16px; }
+  .market-item .mkt-country { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 6px; }
+  .market-item .mkt-note { font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+  .market-section-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 28px 12px; }
+
+  /* ACTION ITEMS */
+  .action-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .action-item { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: start; padding: 14px 18px; background: var(--paper-dark); border: 1px solid var(--rule); }
+  .action-idx { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); padding-top: 3px; }
+  .action-text { font-size: 13.5px; line-height: 1.75; }
+  .action-owner { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--muted); text-align: right; white-space: nowrap; padding-top: 3px; }
+
+  /* TITLE REVIEWS */
+  .title-review-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .title-review { border: 1px solid var(--rule); overflow: hidden; }
+  .title-review-head { background: var(--paper-dark); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .title-review-head .tr-name { font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; font-weight: 600; }
+  .title-review-head .tr-bucket { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--accent); }
+  .title-review-body { padding: 16px 20px; font-size: 13.5px; line-height: 1.85; }
+  .title-review-body p + p { margin-top: 10px; }
+  .title-review-body .tr-verdict { margin-top: 12px; padding: 10px 14px; background: var(--highlight); border-left: 2px solid var(--accent); font-size: 12.5px; line-height: 1.75; }
+  .title-review-body .tr-verdict strong { color: var(--accent); }
+
+  /* CONCLUSION */
+  .conclusion-box { background: var(--ink); color: var(--paper); padding: 40px 48px; margin-top: 60px; position: relative; overflow: hidden; }
+  .conclusion-box::after { content: '"'; position: absolute; right: 20px; bottom: -20px; font-family: 'Fraunces', serif; font-size: 180px; color: rgba(255,255,255,0.04); line-height: 1; }
+  .conclusion-box .box-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 16px; }
+  .conclusion-box p { font-size: 14.5px; line-height: 1.9; color: rgba(245,240,232,0.85); position: relative; z-index: 1; max-width: 700px; }
+  .conclusion-buckets { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .cb-item { border: 1px solid rgba(245,240,232,0.2); padding: 12px 18px; font-family: 'Fraunces', serif; font-size: 13.5px; font-style: italic; color: var(--accent-soft); position: relative; z-index: 1; }
+
+  .footnote { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-align: center; padding: 24px 0 8px; border-top: 1px solid var(--rule); margin-top: 48px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-label">Deep Dive Review · Meeting Minutes</div>
+    <h1 class="header-title">Non-Action Fantasy &amp;<br><em>Hybrid Thriller</em> Theme Bucket</h1>
+    <div class="header-sub">중성향 타깃 작품 성공 요인 분석 및 수급 전략 수립</div>
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">회의 유형</span>
+        <span class="meta-value">Deep Dive Review (DDR)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">작성자</span>
+        <span class="meta-value">이재현 (GW Acquisition &amp; Programming)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">주관 팀</span>
+        <span class="meta-value">GW Acquisition &amp; Programming</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- PURPOSE -->
+  <div class="purpose-box">
+    <div class="box-label">회의 목적</div>
+    <p>중성향 독자층을 타깃으로 하는 Non-Action Fantasy 및 Hybrid Thriller 작품의 성공 요인을 분석하고, 향후 작품 수급 및 런칭 전략에 활용 가능한 Theme Bucket과 평가 기준을 정립한다. 액션 없이도 리텐션을 유지시키는 서사 구조는 무엇인지, 중성향 독자에게 유효한 성장/힐링 판타지 테마는 무엇인지, 향후 확장 가능한 Theme Bucket이 존재하는지를 선정 작품을 기반으로 도출한다.</p>
+  </div>
+
+  <div class="titles-grid">
+    <div class="title-badge">
+      <div class="tb-label">선정 작품 01</div>
+      <div class="tb-name">나 혼자 탑에서 농사</div>
+    </div>
+    <div class="title-badge">
+      <div class="tb-label">선정 작품 02</div>
+      <div class="tb-name">니나의 마법서랍</div>
+    </div>
+    <div class="title-badge">
+      <div class="tb-label">선정 작품 03</div>
+      <div class="tb-name">전지적 독자 시점</div>
+    </div>
+  </div>
+
+
+  <!-- SECTION 01 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">핵심 인사이트 — 중성향 판타지를 어떻게 정의할 것인가</span>
+    </div>
+
+    <div class="insight-block">
+
+      <div class="insight-item">
+        <div class="insight-item-head">
+          <span class="item-num">1-1</span>
+          <span class="item-title">"액션이 적은 판타지"는 중성향의 정의가 아니다</span>
+        </div>
+        <div class="insight-item-body">
+          <p>중성향 판타지를 단순히 액션 비중으로 정의하려는 시도가 있었으나, 이는 충분한 기준이 되지 못한다는 결론에 도달했다. &lt;전지적 독자 시점&gt;처럼 액션이 포함되어 있어도 여성 독자가 다수인 작품이 존재하고, 반대로 액션이 없어도 중성향 어필에 실패한 작품도 존재한다. &lt;역대급 영지 설계사&gt;, &lt;나 혼자 탑에서 농사&gt;, &lt;전지적 독자 시점&gt; 등 중성향에 성공한 작품들은 실질적인 액션씬이 거의 없다는 공통점이 있으나, 그것 자체가 이유는 아니다.</p>
+          <div class="pull-quote">
+            "누가 봐도 남성향 작품인데, 여성 담당자가 읽었을 때 '이거 재밌네'라는 반응이 나오면 그게 중성향이다. 그 이상 복잡하게 정의할 필요가 없다."
+            <span class="quote-attr">— 신희원</span>
+          </div>
+          <div class="case-note"><strong>플랫폼 전략 맥락:</strong> 중성향 소싱의 목적은 로맨스 판타지(로판)에 편중된 여성 독자층을 남성향 판타지로 유입시키는 것이다. 로판 시장이 지고 있고 어덜트는 앞으로 메인이 아닌 상황에서, 중성향·스릴러·드라마 소싱이 독자층 확장의 핵심 전략이다. 남성향 작품에 여성 독자가 함께 유입될 경우 리텐션이 높고 상위권 유지가 잘 된다는 것이 &lt;입학용병&gt;, &lt;킬러 베드로&gt; 등 사례로 확인되었다.</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-item-head">
+          <span class="item-num">1-2</span>
+          <span class="item-title">여성 독자는 액션보다 서사와 관계성에 반응한다</span>
+        </div>
+        <div class="insight-item-body">
+          <p>남성 독자가 선악 구도, 라이벌, 공동의 빌런을 무찌르는 서사와 피지컬/스탯 기반 성장을 선호하는 반면, 여성 독자는 캐릭터 간 관계성, 심리전, 협상, 세계관 탐색의 재미에 더 높은 반응을 보인다. 여성 독자는 해리포터처럼 판타지 세계관·서사 자체에 익숙하며, 선악이 분명한 대결 구도보다 세계관을 탐색하고 성장하는 서사를 선호하는 경향이 있다.</p>
+          <p>로맨스 독자가 판타지로 넘어오는 경로에서는 <strong>남주인공의 외모와 첫인상</strong>이 결정적인 역할을 한다. "초반부터 탑 얘기 나오고, 빌런이, 마물이, 몬스터가 어쩌고 그러면 안 보고 싶어진다. 마물이 나오다가도 남주가 싸우는 장면에서 남주가 멋있고 잘생겼으면 좀 더 읽게 된다." (배지현) 인물 매력도로 독자를 락인시킨 뒤 서사를 푸는 구조가 중성향 판타지의 핵심 진입 설계다.</p>
+          <div class="case-note"><strong>&lt;전지적 독자 시점&gt; 사례:</strong> 워낙 유명했던 웹소설 원작으로 여성 독자 기반 선존재. 협상·정보전·심리전 중심 갈등 구조. 여성 독자 비율은 약 25%로 절대치는 낮으나 장르 평균 대비 높음 — 이는 중성향의 본질적 구조(남성 독자 베이스에 여성 독자 추가 유입)임을 확인. 인도네시아 '최고의 남주' 투표에서 로맨스 남주들을 제치고 김독자가 1위를 차지할 정도로 글로벌에서도 동일 트렌드.</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-item-head">
+          <span class="item-num">1-3</span>
+          <span class="item-title">여성 주인공 ≠ 중성향 / 아카데미물 = 기본값 남성향</span>
+        </div>
+        <div class="insight-item-body">
+          <p>여성 주인공 액션물은 오히려 남성 독자에게 외면받아 성과가 저조한 경우가 많았다. "놀이감"의 성공을 보고 유사 작품을 중성향으로 런칭했으나 대부분 부진했다. 여성 독자는 주인공의 성별보다 캐릭터 매력과 스토리에 반응하는 반면, 남성 독자는 여성 주인공인 경우 관심이 낮아지는 경향이 있다. 따라서 여성 주인공 액션물은 남성향·중성향 어느 쪽으로도 포지셔닝이 어렵고 차라리 여성향으로 분류하는 것이 적절하다.</p>
+          <p>아카데미물도 대부분 하렘 요소를 내포하고 일본 작품들의 영향을 강하게 받은 장르 문법이 남성향에 맞춰져 있어 중성향으로 분류하기 어렵다는 점에 합의가 이루어졌다. 특이한 설정이 있는 경우에만 예외 검토.</p>
+          <div class="case-note"><strong>달걀 분산 원칙:</strong> 중성향 전략을 하나의 요소(BL 바이브, 여성 주인공, 힐링 등)에 단일 의존하지 않고 여러 요소를 분산해서 구성하는 포트폴리오 접근이 필요하다. "한 바구니에 달걀을 담지 않는다"는 원칙이 중성향 소싱에도 동일하게 적용된다.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- SECTION 02 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Duo Relationship — 중성향 어필의 핵심 메커니즘</span>
+    </div>
+
+    <div class="duo-section">
+      <div class="duo-head">
+        <div class="duo-head-label">Why it works</div>
+        <div class="duo-head-title">남성 캐릭터 둘 사이의 관계성이 여성 독자를 락인시킨다</div>
+      </div>
+      <div class="duo-body">
+        <p>중성향 판타지에서 여성 독자를 유입·유지시키는 가장 강력한 메커니즘은 <strong>두 남성 캐릭터 사이의 Duo Relationship</strong>이다. 여성 독자들은 두 캐릭터 간의 관계를 BL 바이브로 소비하거나 팬픽·바이럴로 확산시키는 경향이 있으며, 이것이 유기적인 팬덤 확장으로 이어진다. 관계가 반드시 명시적 BL일 필요는 없다 — "Shippable하다"는 것, 즉 독자가 두 캐릭터 사이에 관계성을 투영하고 상상할 수 있는 여지가 있는 구조만으로도 충분히 작동한다. 부녀자 기반의 dedicated female fan base가 형성될 때 해당 작품의 buying power가 극대화된다.</p>
+
+
+        <div class="duo-examples">
+          <div class="duo-example">
+            <div class="ex-title">전지적 독자 시점</div>
+            <div class="ex-pair">김독자 × 유중혁</div>
+            <div class="ex-desc">BL 바이브 팬픽이 국내외에서 대규모 바이럴로 이어짐. ID '최고의 남주' 투표 1위(로맨스 남주들 포함 제쳐냄). 글로벌 중성향 성공의 대표 사례.</div>
+          </div>
+          <div class="duo-example">
+            <div class="ex-title">내가 키운 S급들</div>
+            <div class="ex-pair">주인공 × 남성 캐릭터들</div>
+            <div class="ex-desc">귀여운 캐릭터 바이브 + 남성 캐릭터들 간의 BL 요소가 여성 독자를 유입. 소환수 캐릭터들의 매력이 핵심. 여성향 감성이 섞인 중성향의 사례.</div>
+          </div>
+          <div class="duo-example">
+            <div class="ex-title">백작가의 망나니가 되었다</div>
+            <div class="ex-pair">남성 캐릭터 듀오 구조</div>
+            <div class="ex-desc">매력적인 캐릭터 듀오 + Shippable한 구조로 중성향 소비 확인. 그림체가 진입장벽을 낮추는 역할.</div>
+          </div>
+        </div>
+
+        <div class="duo-mechanics">
+          <div class="mech-label">소싱 시 Duo Relationship 판단 기준</div>
+          <ul>
+            <li>주인공과 대등한 위치의 서브 남성 캐릭터가 존재하는가 (조력자, 라이벌, 동반자)</li>
+            <li>두 캐릭터 사이에 갈등-신뢰-유대의 서사 흐름이 있는가</li>
+            <li>독자가 두 캐릭터의 관계를 "읽을" 수 있는 씬이 반복적으로 등장하는가</li>
+            <li>팬픽·2차 창작 확산 가능성이 있는 캐릭터 조합인가 (Shippability)</li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SECTION 03 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">중성향 소싱 기준 — Success Factor &amp; Fail Factor</span>
+    </div>
+
+    <div class="fail-grid">
+      <div class="fail-col positive">
+        <div class="fail-col-title">Success Factor — 있어야 하는 것</div>
+        <ul class="fail-list positive">
+          <li><strong>캐릭터 매력도:</strong> 주인공이 외모·서사적으로 매력적일 것. 로맨스 독자 유입의 첫 관문.</li>
+          <li><strong>Duo Relationship:</strong> 두 남성 캐릭터 사이의 Shippable한 관계 구조 (섹션 02 참조)</li>
+          <li><strong>서브 캐릭터 매력:</strong> 주인공 주변 인물도 독자적인 매력이 있을 것</li>
+          <li><strong>서사 기반 성장:</strong> 피지컬/스탯보다 이야기의 힘으로 강해지는 구조</li>
+          <li><strong>빠른 세계관 진입:</strong> 초반 3화 이내 핵심 설정 노출 + 심플하고 반복적인 보상 설계</li>
+          <li><strong>정성적 기준:</strong> 여성 담당자가 읽었을 때 "남성향인데 재밌다"는 반응이 나올 것</li>
+        </ul>
+      </div>
+      <div class="fail-col negative">
+        <div class="fail-col-title">Fail Factor — 있으면 안 되는 것</div>
+        <ul class="fail-list negative">
+          <li><strong>하렘 구조:</strong> 초반에 없다가 후반부에 드러나는 경우도 포함. Fail Factor 하나라도 발견되면 중성향 소싱에서 제외.</li>
+          <li><strong>과도한 성적 묘사:</strong> 여성 캐릭터를 성적으로 과하게 묘사하는 작화 및 연출. 일본식 캐디 스타일 포함.</li>
+          <li><strong>여성 주인공 액션물:</strong> 중성향 자동 가정 불가. 남성 독자 이탈 리스크 높음.</li>
+          <li><strong>과도한 초반 세계관 설명:</strong> 탑·빌런·마물·몬스터 설명이 캐릭터 등장보다 먼저 쏟아지는 구조.</li>
+          <li><strong>아카데미물 (기본값):</strong> 대부분 하렘+일본식 문법으로 남성향. 특이한 설정이 있는 경우에만 예외 검토.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fail-case">
+      <div class="case-title">실패 사례 분석 — 사시미 한 자루로 아카데미를 씹어먹음</div>
+      초반 기믹("사시미 한 자루"라는 독특한 아이템)은 강력했고 여성 독자 진입도 실제로 발생했다. 그러나 이후 하렘 구조와 여성 캐릭터 과도 묘사(일본식 연출)가 드러나며 여성 독자가 이탈했다. 일본 시장에서는 오히려 대박 — 이는 해당 작품이 일본 남성향 문법에 정확히 맞아떨어지는 타이틀임을 의미하며, 중성향이 아닌 남성향으로 런칭이 적합한 케이스다.
+    </div>
+
+    <div class="success-case">
+      <div class="case-title">성공 패턴 — 중성향 리텐션이 높은 실제 사례</div>
+      &lt;킬러 베드로&gt;, &lt;입학용병&gt; — 여성 독자가 함께 소비하는 남성향 작품들이 리텐션이 높고 상위권 유지가 잘 된다는 점이 확인됨. &lt;입학용병&gt;의 열람 작품 내 로판 비율이 높게 나타나 실제로 여성 독자 비율이 유의미하게 존재함을 데이터로 확인. 중성향 판타지가 순수 남성향 대비 장기 리텐션에서 우위를 보이는 구조적 근거.
+    </div>
+  </div>
+
+
+  <!-- SECTION 04: THEME BUCKETS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Theme Bucket 정의</span>
+    </div>
+
+    <!-- BUCKET 01 -->
+    <div class="bucket-block">
+      <div class="bucket-head">
+        <span class="bucket-num">BUCKET 01</span>
+        <span class="bucket-name">Growth / Healing Tycoon Fantasy</span>
+      </div>
+      <div class="bucket-definition">
+        <strong>정의:</strong> 농장·영지·던전 등 자신만의 영역을 가꾸고 확장해 나가는 구조의 판타지. 표면적으로는 힐링물처럼 보이지만, 독자가 느끼는 핵심 재미는 세력 구축, 동료 수집, 반복 보상이라는 <strong>타이쿤 구조</strong>에 있다. 단순한 힐링물과 구분되는 핵심은 "쌓이고 확장되는 느낌"의 유무다. 게임 타이쿤 장르에서 여성 유저 비율이 압도적으로 높다는 점을 근거로, 웹툰에서도 동일한 소비 패턴이 작동할 것으로 예상된다.
+      </div>
+      <div class="bucket-grid">
+        <div class="bucket-grid-col">
+          <div class="bucket-col-title">왜 중성향이 되는가</div>
+          <ul>
+            <li>액션이 없거나 매우 낮아 진입장벽이 낮음</li>
+            <li>게임의 타이쿤 장르는 여성 유저 비율이 압도적으로 높음<span class="li-note">→ 웹툰에서도 동일한 소비 패턴 예상</span></li>
+            <li>동물·동료와의 케미스트리가 Duo Relationship의 변형으로 작동</li>
+            <li>리워드 구조가 심플하고 반복적 → 이탈 없는 지속 소비 유도</li>
+            <li>"영역 확장"이라는 방향성이 독자에게 목표 의식을 부여</li>
+          </ul>
+        </div>
+        <div class="bucket-grid-col">
+          <div class="bucket-col-title">소싱 시 체크포인트</div>
+          <ul>
+            <li>1화에서 핵심 설정(농사/영지/경영)이 바로 드러나는가</li>
+            <li>세력 확장 또는 동료 수집의 명확한 방향성이 있는가</li>
+            <li>주인공과 조력 캐릭터(동물/동료) 사이의 케미스트리가 충분한가</li>
+            <li>과도한 초반 설정 설명 없이 빠른 전개가 가능한가</li>
+            <li>중반 이후 "어둠의 세력"이 개연성 없이 등장하지는 않는가<span class="li-note">→ 힐링 기조 유지가 핵심. 김오진 실패 원인 참조.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bucket-cases">
+        <div class="bucket-cases-title">대표 사례 및 성공 패턴 분석</div>
+        <div class="case-cards">
+          <div class="case-card">
+            <div class="cc-title">나 혼자 탑에서 농사</div>
+            <div class="cc-tag">SUCCESS — 대만 Top 30 유지</div>
+            <div class="cc-why">1화부터 탑+농사 설정 즉시 노출. 토끼들과의 케미스트리·퀘스트 관리자 등 매력적 조력자 존재. 빠른 전개 + 심플한 리워드 설계. 타이쿤 구조가 힐링으로 포장되어 있으나 영역 확장의 재미가 핵심. 세계관·관계성 확장이 연재 후반에도 재미 요소로 계속 더해짐.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">역대급 영지 설계사</div>
+            <div class="cc-tag">REFERENCE</div>
+            <div class="cc-why">영지 최적화·확장 과정 자체가 타이쿤 재미의 원천. 뽀둥이-로이드 관계성이 여성 독자 어필. Duo Relationship과 타이쿤 구조가 결합된 사례.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">김오진과 이상한 동물들</div>
+            <div class="cc-tag">비교 사례 — 성과 저조</div>
+            <div class="cc-why">나혼탑보다 성과 저조. 이유: ① 동물별 옴니버스 구조로 몰입 흐름이 끊김 ② 중반 어둠의 세력 등장 시 개연성 부족 ③ 관계성 약함 ④ 약간 유치한 톤. 힐링 기조 유지 실패 사례.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">풍작이에요, 마왕님 외</div>
+            <div class="cc-tag">PIPELINE</div>
+            <div class="cc-why">마왕인데 용사가 너무 많음, 악당들의 후원자가 되었다 등. 악당/적대 세력을 동료로 수집하는 변형 타이쿤 구조. 향후 발굴 방향으로 유효.</div>
+          </div>
+        </div>
+      </div>
+      <div class="bucket-sourcing">
+        <div class="src-label">향후 수급 방향 — 소재 확장</div>
+        <ul>
+          <li>농장 / 마을 운영</li>
+          <li>영지 확장 / 영주물</li>
+          <li>던전 경영</li>
+          <li>디펜스 / 타워 빌딩</li>
+          <li>몬스터 육성</li>
+          <li>동료·악당 컬렉션</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BUCKET 02 -->
+    <div class="bucket-block">
+      <div class="bucket-head">
+        <span class="bucket-num">BUCKET 02</span>
+        <span class="bucket-name">Relationship-driven Fantasy</span>
+      </div>
+      <div class="bucket-definition">
+        <strong>정의:</strong> 서사와 캐릭터 관계성이 스토리의 핵심 동력인 판타지. 액션이 있어도 괜찮지만, 독자가 계속 읽는 이유가 "다음 싸움" 때문이 아니라 <strong>"이 캐릭터들이 어떻게 되는지"</strong> 때문인 구조다. Duo Relationship이 특히 강하게 작동하며, 팬덤 형성과 바이럴 확산 가능성이 높다.
+      </div>
+      <div class="bucket-grid">
+        <div class="bucket-grid-col">
+          <div class="bucket-col-title">왜 중성향이 되는가</div>
+          <ul>
+            <li>여성 독자가 해리포터·판타지 소설에서 익숙한 "세계관 탐색 + 인물 성장" 문법과 일치</li>
+            <li>Duo Relationship → BL 바이브 소비 → 팬픽·바이럴 → 신규 여성 독자 유입의 선순환</li>
+            <li>액션보다 협상·정보전·심리전 중심 → 장르 문법에 덜 익숙한 독자도 진입 가능</li>
+            <li>캐릭터 소비성(Shippability)이 높아 굿즈·이벤트 연계 가능성 있음</li>
+          </ul>
+        </div>
+        <div class="bucket-grid-col">
+          <div class="bucket-col-title">소싱 시 체크포인트</div>
+          <ul>
+            <li>주인공과 Shippable한 서브 남성 캐릭터가 존재하는가 (섹션 02 기준)</li>
+            <li>힘의 원천이 "피지컬/스탯"인가, "서사/이야기"인가<span class="li-note">→ 후자일수록 여성 독자 진입 용이</span></li>
+            <li>캐릭터 간 신뢰-갈등-유대의 반복 서사가 충분한가</li>
+            <li>웹소설 원작 또는 기존 팬덤 기반이 있는가<span class="li-note">→ 초기 여성 독자 유입에 유리. first mover advantage 고려.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bucket-cases">
+        <div class="bucket-cases-title">대표 사례 및 성공 패턴 분석</div>
+        <div class="case-cards">
+          <div class="case-card">
+            <div class="cc-title">전지적 독자 시점</div>
+            <div class="cc-tag">SUCCESS — 글로벌 중성향 대표작</div>
+            <div class="cc-why">원작 웹소설의 대규모 여성 팬덤 선존재. 김독자-유중혁 BL 바이브 바이럴이 글로벌로 확산. 협상·정보전·심리전 구조. 먼치킨물이지만 서사가 힘의 원천인 구조가 여성 독자 진입을 용이하게 함.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">내가 키운 S급들</div>
+            <div class="cc-tag">REFERENCE</div>
+            <div class="cc-why">귀여운 캐릭터 바이브 + 남성 캐릭터들 간의 관계성이 BL 요소로 소비됨. 여성향 감성과 중성향 구조가 혼재하는 케이스. 소환수 캐릭터들의 매력이 핵심.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">입학용병</div>
+            <div class="cc-tag">REFERENCE</div>
+            <div class="cc-why">열람 작품에 로판 비율이 높게 나타남 → 여성 독자 비율 확인. 중성향 판타지가 리텐션 상위권을 유지하는 실제 사례.</div>
+          </div>
+        </div>
+      </div>
+      <div class="bucket-sourcing">
+        <div class="src-label">향후 수급 방향 — 관계 구조 유형</div>
+        <ul>
+          <li>먼치킨 + 서사 중심 성장</li>
+          <li>브로맨스 기반 동반자 구조</li>
+          <li>라이벌 → 동료 전환 서사</li>
+          <li>웹소설 원작 인기작</li>
+          <li>Shippable 캐릭터 듀오 보유작</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BUCKET 03 -->
+    <div class="bucket-block">
+      <div class="bucket-head">
+        <span class="bucket-num">BUCKET 03</span>
+        <span class="bucket-name">Hybrid Suspense / Thriller</span>
+        <span style="font-family:'DM Mono',monospace; font-size:10px; color:rgba(245,240,232,0.45); margin-left:8px; font-style:normal;">명칭 대안 논의 중 — 섹션 내 노트 참조</span>
+      </div>
+      <div class="bucket-definition">
+        <strong>정의:</strong> 공포보다 서스펜스와 드라마가 중심이 되는 스릴러. "스릴러 문법"(귀신, 살인마, 강렬한 공포 씬)을 따르지 않으면서도 긴장감을 유지하는 작품들이 이 버킷에 해당한다. 플랫폼 특성상 로맨스·드라마 요소와 결합할 때 대중적 성공 가능성이 높아진다. 진입장벽을 낮추기 위해 장르 라벨로 <strong>"스릴러"보다 "드라마"로 배정하는 전략</strong>이 유효하다.
+      </div>
+
+      <!-- THRILLER INSIGHTS GRID -->
+      <div class="thriller-insight-grid">
+
+        <div class="thriller-insight-item">
+          <div class="ti-label">로맨스·드라마 요소의 중요성</div>
+          <div class="ti-title">스릴러도 로맨스·드라마가 있어야 대중적 성공이 가능하다</div>
+          <div class="ti-body">
+            <p>플랫폼 특성상 스릴러라 하더라도 로맨스나 드라마성이 가미되어야 대중적 성공 가능성이 높다는 점에 신희원, 김주은이 동의했다. 로맨스 코드가 살짝이라도 섞여 있는 경우 여성 독자들의 몰입도가 높아진다. 프랑스의 경우 로맨스 요소 없는 스릴러는 무조건 부진하며, 여주가 주인공이면 더 유리하다. 스릴러 안에서도 복수, 드라마, 막장끼, 은은한 병맛 요소가 결합될 때 장르 팬 + 일반 독자를 동시에 흡수할 수 있다.</p>
+          </div>
+        </div>
+
+        <div class="thriller-insight-item">
+          <div class="ti-label">캐릭터 관계성과 몰입도</div>
+          <div class="ti-title">캐릭터 간 관계성이 스릴러 몰입의 핵심 동력이다</div>
+          <div class="ti-body">
+            <p>이재현과 김주은은 스릴러 작품 내에서 캐릭터 간 관계성 — 특히 여주인공 중심의 관계 구축 — 이 독자 몰입을 이끄는 핵심 동력이라고 평가했다. &lt;니나의 마법서랍&gt; 역시 관계 묘사가 흥미로운 점이 성공 요인으로 지목되었다. 크리처나 괴물 자체보다, 캐릭터들이 위기를 함께 겪으며 형성하는 관계성이 독자를 붙드는 장치로 작동한다.</p>
+          </div>
+        </div>
+
+        <div class="thriller-insight-item">
+          <div class="ti-label">성공 방정식 — 괴물/캐릭터성</div>
+          <div class="ti-title">캐릭터성이 강한 스릴러가 살아남는다 — 괴물도, 주인공도</div>
+          <div class="ti-body">
+            <p>배지현은 스릴러에서 긴장감을 유지하기 위해 괴물이나 캐릭터의 독특한 개성이 필수적이라고 언급했다. 김주은은 크리처물이 아니더라도 주인공의 독특한 성격(찐 광기, 예측 불가 행동)이 긴장감을 유지하는 중요한 장치가 될 수 있다고 덧붙였다. "패션 똘끼"는 노노, 은은한 진짜 광기가 핵심이다. &lt;스위트홈&gt;, &lt;타인은 지옥이다&gt;, &lt;4교시 추리게임&gt; 등이 귀신/크리처의 캐릭터성을 잘 활용한 사례.</p>
+          </div>
+        </div>
+
+        <div class="thriller-insight-item">
+          <div class="ti-label">장르 지속 가능성</div>
+          <div class="ti-title">스릴러는 후반부 서사 유지가 가장 어려운 장르다</div>
+          <div class="ti-body">
+            <p>김주은은 스릴러 장르가 후반부로 갈수록 서사 유지가 어렵고 개연성이 떨어지는 경우가 많음을 지적했다. 스릴러의 긴장감과 드라마의 호흡을 동시에 가져가기가 가장 어렵다는 점에 모두가 공감했다. 따라서 소싱 시 초반 몰입감 뿐 아니라 후반부까지 서사를 유지할 수 있는 구조를 갖췄는지, 분위기를 깨지 않는 개연성이 확보되었는지를 반드시 확인해야 한다. 학원물 베이스 스릴러의 경우 퀘스트 반복 구조로 인해 호흡이 끊기는 문제가 발생할 수 있다.</p>
+          </div>
+        </div>
+
+        <div class="thriller-insight-item">
+          <div class="ti-label">피칭 및 포지셔닝 전략 — 명칭 재정의</div>
+          <div class="ti-title">"스릴러"라는 단어 자체가 진입 장벽 — 장르 라벨을 바꿔야 한다</div>
+          <div class="ti-body">
+            <p>배지현은 &lt;니나의 마법서랍&gt;이 귀여운 그림체와 낮은 초반 진입 장벽 덕분에 기존 스릴러 독자가 아닌 유저들에게도 어필할 수 있었다고 분석했다. 김주은은 "스릴러"라는 단어 자체에서 오는 어둡고 무서운 이미지가 오히려 진입 장벽이 된다고 지적했다. 신강은은 기존 스릴러 독자 외에 새로운 독자층 유입 효과를 언급하며, 무조건적인 "스릴러" 라벨링보다 서스펜스 장르로서의 광의적 해석과 새로운 마케팅 접근이 필요하다고 시사했다.</p>
+            <p>이에 따라 이 버킷의 현재 작업명 "Hybrid Thriller"를 대체할 수 있는 명칭을 검토할 필요가 있다. 논의에서 제안된 방향을 바탕으로 한 후보안은 다음과 같다.</p>
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px;">
+              <span style="background:var(--highlight); border:1px solid var(--rule); font-family:'DM Mono',monospace; font-size:10.5px; padding:4px 10px; color:var(--ink);">Suspense Drama</span>
+              <span style="background:var(--highlight); border:1px solid var(--rule); font-family:'DM Mono',monospace; font-size:10.5px; padding:4px 10px; color:var(--ink);">Dark Drama</span>
+              <span style="background:var(--highlight); border:1px solid var(--rule); font-family:'DM Mono',monospace; font-size:10.5px; padding:4px 10px; color:var(--ink);">Noir Drama</span>
+              <span style="background:var(--highlight); border:1px solid var(--rule); font-family:'DM Mono',monospace; font-size:10.5px; padding:4px 10px; color:var(--ink);">Atmospheric Thriller</span>
+              <span style="background:var(--highlight); border:1px solid var(--rule); font-family:'DM Mono',monospace; font-size:10.5px; padding:4px 10px; color:var(--ink);">Drama Suspense</span>
+              <span style="background:var(--highlight); border:1px solid var(--rule); font-family:'DM Mono',monospace; font-size:10.5px; padding:4px 10px; color:var(--ink);">Soft Thriller</span>
+            </div>
+            <p style="margin-top:10px; font-size:12px; color:var(--muted);">→ 실행 방안: 장르 배정 시 스릴러 → 드라마로 유연하게 조정. 초반 드라마 → 이후 스릴러 전환 방식. BU에 구체적 포지셔닝 제안 필수.</p>
+          </div>
+        </div>
+
+        <div class="thriller-insight-item">
+          <div class="ti-label">다양성 vs 지표 소싱</div>
+          <div class="ti-title">매니아층을 위한 다양성 확보도 필요하다</div>
+          <div class="ti-body">
+            <p>배지현은 지표만 쫓는 소싱보다는 매니아층을 위한 다양한 스릴러 작품을 소싱하여 장르의 다양성을 확보해야 한다고 강조했다. 스릴러는 계속 후순위로 밀리는 경향이 있지만, 매니아 층의 소비력은 명확히 존재한다. 김주은은 기존 독자층도 공감할 수 있는 접점을 찾으면서, 완전히 지표에만 의존하지 않는 소싱 목적의 이중 구조가 필요하다고 제안했다.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SUSPENSE VS THRILLER -->
+      <div class="suspense-vs-thriller">
+        <div class="svt-head">
+          <div class="svt-head-label">장르 구분</div>
+          <div class="svt-head-title">서스펜스와 스릴러는 다르다 — 성공 요소도 달라야 한다</div>
+        </div>
+        <div class="svt-grid">
+          <div class="svt-col">
+            <div class="svt-col-label">Suspense</div>
+            <div class="svt-col-def">"모두가 알고 있는데 주인공만 모르는 상황"에서 오는 가슴 조이는 긴장감</div>
+            <ul>
+              <li>정보의 비대칭이 핵심 장치</li>
+              <li>구조 자체가 잘 짜여져 있어야 효과 발생</li>
+              <li>독자가 위험을 미리 알고 지켜보는 구조</li>
+              <li>니나의 마법서랍, 모닥불 친구들 등</li>
+            </ul>
+          </div>
+          <div class="svt-col">
+            <div class="svt-col-label">Thriller</div>
+            <div class="svt-col-def">"주인공이 어디로 튈지 모르는 긴장감" — 캐릭터성이 핵심</div>
+            <ul>
+              <li>주인공의 예측 불가 행동이 장치</li>
+              <li>찐 광기, 은은한 광기가 핵심 — 패션 똘끼는 노노</li>
+              <li>독자가 주인공을 따라가며 느끼는 긴장</li>
+              <li>소녀재판, 쪽팔려 게임, 살인스타그램 등</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GENRE STRATEGY BOX -->
+      <div class="genre-strategy">
+        <div class="gs-label">장르 라벨링 전략 — Hybrid로 포지셔닝하는 법</div>
+        <p><strong>핵심 원칙:</strong> "스릴러"라는 라벨이 독자에게 주는 선입견(어둡고 무서운 이미지)이 오히려 진입 장벽이 될 수 있다. 특히 기존 스릴러 독자가 아닌 신규 유입을 목표로 할 경우, 장르 라벨 자체를 드라마 혹은 판타지로 유연하게 배정하는 것이 유효하다.</p>
+        <p><strong>실행 방안:</strong> 장르를 스릴러 → 드라마로 배정 검토 / 초반 드라마로 시작 후 이후 스릴러로 전환하는 방식 / BU에 구체적으로 포지셔닝 제안하고 강하게 어필 / 썸네일이 지나치게 무서울 경우 교체 여지 확인 필수 (태국 사례: 썸네일 교체 후 성과 개선)</p>
+      </div>
+
+      <!-- CASES -->
+      <div class="bucket-cases">
+        <div class="bucket-cases-title">대표 사례 및 성공 패턴 분석</div>
+        <div class="case-cards">
+          <div class="case-card">
+            <div class="cc-title">니나의 마법서랍</div>
+            <div class="cc-tag">SUCCESS — 여성 독자 80%</div>
+            <div class="cc-why">귀여운 그림체·알록달록 색감으로 스릴러 문법을 따르지 않음. 판타지 메커니즘이 강해 Suspense Fantasy로 재분류 가능. 기존 스릴러 독자가 아닌 신규 유입 발생. "스릴러답지 않은 스릴러"가 핵심 경쟁력. 장르 드라마 배정 검토 가능.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">4교시 추리게임</div>
+            <div class="cc-tag">REFERENCE — 대만 성과 양호</div>
+            <div class="cc-why">학원물 베이스로 대만에서 유효. 작화가 공포감을 중화시켜 스릴러 비선호 독자도 소비 가능. 귀신 캐릭터성이 짙어 세계관 몰입 쉬움. 퀘스트 형태 반복 구조는 글로벌 보편 성공방정식으로는 한계.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">타인은 지옥이다</div>
+            <div class="cc-tag">REFERENCE</div>
+            <div class="cc-why">기대 이상의 성과. 호흡이 길지 않고 초반 몰입감이 높아 정주행으로 이어지기 쉬운 구조 — 이런 유형이 벌크 소싱에 적합. 드라마성과 캐릭터 관계성이 스릴러를 떠받치는 구조.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">소녀재판 (FR)</div>
+            <div class="cc-tag">REFERENCE — FR 시장</div>
+            <div class="cc-why">프랑스에서 성공. 여주 중심 + 복수 요소 + 드라마성 결합. FR 시장 특성(로맨스 없는 스릴러는 부진)에 맞게 설계된 사례. "네가 사는 그 집", "똑 닮은 딸"도 유사 패턴.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">모닥불 친구들</div>
+            <div class="cc-tag">REFERENCE</div>
+            <div class="cc-why">마법서랍과 유사하게 서스펜스 판타지 계열. 판타지 요소가 스릴러 진입장벽을 낮추는 역할을 하는 유사 구조. 드라마성 결합 케이스.</div>
+          </div>
+          <div class="case-card">
+            <div class="cc-title">살인스타그램 / 쪽팔려 게임</div>
+            <div class="cc-tag">REFERENCE — 드라마 결합</div>
+            <div class="cc-why">로맨스·복수·막장끼·은은한 병맛 등 드라마 요소가 결합된 스릴러의 사례. 주인공의 캐릭터성(광기)이 긴장감의 원천.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARKET NOTES -->
+      <div class="market-section-title" style="padding-top:20px;">국가별 스릴러 소비 특성</div>
+      <div class="market-grid">
+        <div class="market-item">
+          <div class="mkt-country">TW (대만)</div>
+          <div class="mkt-note">꾸준히 스릴러 런칭 중. 기기괴괴, 타인은 지옥이다, 4교시 생존수업, 맛집 등 성과 양호. 스릴러 매니아층이 뚜렷이 존재함.</div>
+        </div>
+        <div class="market-item">
+          <div class="mkt-country">FR (프랑스)</div>
+          <div class="mkt-note">로맨스 요소 없는 스릴러는 무조건 부진. 여주 중심 + 드라마성 결합이 필수. 소녀재판, 네가 사는 그집 등이 성공 패턴.</div>
+        </div>
+        <div class="market-item">
+          <div class="mkt-country">EN (북미)</div>
+          <div class="mkt-note">UB 차원에서 MKT 잘 먹힘. Gen Z 크리에이터들 사이에서 공포·스릴러 트렌드 형성 중. 외부 신규 유저 유입에 유리한 장르.</div>
+        </div>
+        <div class="market-item">
+          <div class="mkt-country">TH (태국)</div>
+          <div class="mkt-note">썸네일 교체로 성과 개선 사례 존재. 비주얼 접근성이 특히 중요한 시장. 썸네일 너무 무서우면 유저 진입 어려움.</div>
+        </div>
+      </div>
+
+      <div class="bucket-sourcing">
+        <div class="src-label">향후 수급 방향</div>
+        <ul>
+          <li>드라마+스릴러 결합형</li>
+          <li>로맨스 코드 있는 스릴러</li>
+          <li>서스펜스 판타지 (판타지 메커니즘 + 낮은 공포 강도)</li>
+          <li>여주 중심 복수·드라마 스릴러</li>
+          <li>광기 캐릭터 주인공 보유작</li>
+          <li>초반 몰입감 높은 작품<span class="li-note">→ 정주행 유도 가능성 높아 벌크 소싱에 적합. 호흡이 짧고 빠른 작품일수록 효과적.</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- SECTION 05: 작품별 리뷰 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">선정 작품별 DDR 리뷰 요약</span>
+    </div>
+
+    <div class="title-review-list">
+
+      <div class="title-review">
+        <div class="title-review-head">
+          <span class="tr-name">나 혼자 탑에서 농사</span>
+          <span class="tr-bucket">→ Bucket 01: Growth / Healing Tycoon Fantasy</span>
+        </div>
+        <div class="title-review-body">
+          <p>표면적으로는 힐링물이지만, 핵심 재미 구조는 타이쿤이다. 1화부터 "탑 + 농사"라는 설정이 즉시 드러나고, 토끼들과 주인공 사이의 케미스트리가 강하다. 퀘스트 관리자 등 매력적인 조력자가 빠르게 등장하고 리워드 설계가 심플하다. 역영설의 뽀둥이-로이드 관계성과 유사한 동물-주인공 케미가 여성 독자 몰입을 높인다. 대만 UB Top 30 꾸준히 유지 — &lt;김오진과 이상한 동물들&gt;, &lt;그리핀&gt; 대비 명확히 우위.</p>
+          <div class="tr-verdict"><strong>분류:</strong> 단순 힐링물이 아닌 Tycoon Fantasy로 분류. 향후 유사 소재(농장, 영지, 던전 경영 등) 수급 시 이 작품을 기준점으로 활용. 세계관 확장 및 관계성 확장이 연재 후반부에서도 추가 재미 요소로 계속 더해진다는 점이 장기 리텐션의 근거.</div>
+        </div>
+      </div>
+
+      <div class="title-review">
+        <div class="title-review-head">
+          <span class="tr-name">전지적 독자 시점</span>
+          <span class="tr-bucket">→ Bucket 02: Relationship-driven Fantasy</span>
+        </div>
+        <div class="title-review-body">
+          <p>중성향의 핵심은 "액션이 적어서"가 아니라 Duo Relationship(김독자 × 유중혁)에 있다. 원작 웹소설의 대규모 여성 팬덤이 선존재했으며, BL 바이브 팬픽 바이럴이 국내외에서 동시에 작동했다. 액션이 있어도 힘의 원천이 "이야기의 힘"이라는 서사 구조가 여성 독자 진입을 용이하게 만든다. 여성 독자 비율은 약 25%로 — 이는 중성향의 본질적 구조(남성 독자 베이스에 여성 독자 추가 유입)임을 확인. 장르 분류 논의 결과 Relationship-driven Fantasy 버킷으로 귀결.</p>
+          <div class="tr-verdict"><strong>분류:</strong> 중성향 Relationship-driven Fantasy의 글로벌 대표 사례. 유사 타이틀 수급 시 "강력한 남성 캐릭터 듀오 구조 + 서사 기반 성장"이 기준. 웹소설 원작 인기작 발굴 방향과 연계.</div>
+        </div>
+      </div>
+
+      <div class="title-review">
+        <div class="title-review-head">
+          <span class="tr-name">니나의 마법서랍</span>
+          <span class="tr-bucket">→ Bucket 03: Hybrid Suspense / Thriller</span>
+        </div>
+        <div class="title-review-body">
+          <p>장르 분류 논의가 가장 복잡했던 작품. 판타지가 가미된 스릴러인지, 아니면 중성향 판타지인지에 대한 고민이 있었다. 최종적으로 "스릴러는 맞으나, 스릴러답지 않은 스릴러"로 정리. 귀여운 그림체와 알록달록한 색감이 스릴러의 기본 진입 장벽을 제거한다. 여성 독자 비율 80%는 스릴러 자체보다 그림체·소재의 신선함·판타지 메커니즘(마법서랍)의 완충 효과에 기인. 캐릭터 관계성 묘사가 몰입의 핵심 동력이며, 기존 스릴러 독자가 아닌 신규 유입을 발생시킨 구조로서 가치가 높다.</p>
+          <div class="tr-verdict"><strong>분류:</strong> Hybrid Suspense / Thriller. 장르 배정 시 스릴러보다 드라마로 접근 가능. 유사 타이틀 수급 시 "귀여운/밝은 비주얼 + 판타지 메커니즘 + 낮은 공포 강도 + 캐릭터 관계성"이 기준.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- SECTION 06: ACTION ITEMS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">액션 아이템</span>
+    </div>
+    <div class="action-list">
+      <div class="action-item">
+        <span class="action-idx">A-01</span>
+        <span class="action-text">중성향 Non-Action Fantasy Theme Bucket 세분화. 선정 기준과 장르 분류 체계 개선안 마련.</span>
+        <span class="action-owner">그룹 전체</span>
+      </div>
+      <div class="action-item">
+        <span class="action-idx">A-02</span>
+        <span class="action-text">여성 독자 유입·유지율이 높은 액션·판타지 장르 특징 정의. 중성향 기준 명확화 및 소싱 평가 기준 수립.</span>
+        <span class="action-owner">그룹 전체</span>
+      </div>
+      <div class="action-item">
+        <span class="action-idx">A-03</span>
+        <span class="action-text">후반부 하렘 요소가 드러나는 작품의 소싱 정책 결정. 남성향 / 중성향 분류 기준 및 소싱 지침 마련.</span>
+        <span class="action-owner">그룹 전체</span>
+      </div>
+      <div class="action-item">
+        <span class="action-idx">A-04</span>
+        <span class="action-text">중성향 어필 가능한 타이쿤 장르 웹툰 사례 추가 발굴. 기존 성과 낮아 배제된 작품 중 잠재력 있는 사례 재검토.</span>
+        <span class="action-owner">그룹 전체</span>
+      </div>
+      <div class="action-item">
+        <span class="action-idx">A-05</span>
+        <span class="action-text">스릴러 내 중성향 어필 가능 요소 및 성공 요인 정의. 판타지·드라마성 결합 스릴러 작품 범위 구체화.</span>
+        <span class="action-owner">그룹 전체</span>
+      </div>
+      <div class="action-item">
+        <span class="action-idx">A-06</span>
+        <span class="action-text">논의된 액션 아이템이 사업 부서(BU)와 효과적으로 연결될 수 있는 방안 검토. 편집 전략·프로모션 가이드라인으로 구체화.</span>
+        <span class="action-owner">그룹 전체</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CONCLUSION -->
+  <div class="conclusion-box">
+    <div class="box-label">결론</div>
+    <p>이번 리뷰를 통해 중성향 Non-Action Fantasy의 성공 요인은 액션 비중이 아닌 <strong style="color:var(--accent-soft);">관계성(Relationship), 성장(Progression), 확장(Expansion), 캐릭터 매력(Character Appeal)</strong>에 있다는 점을 확인하였다. 그 중에서도 Duo Relationship은 여성 독자를 유입·락인시키는 가장 강력한 단일 메커니즘으로, 소싱 시 최우선 체크 항목으로 삼아야 한다. Suspense/Thriller 버킷은 "스릴러답지 않은 스릴러" — 드라마·로맨스·캐릭터성이 결합된 형태 — 로 포지셔닝할 때 중성향 독자층 확보가 가능하며, 버킷 명칭은 별도 논의를 통해 확정한다. 향후 소싱은 장르 중심이 아닌 아래 3개 Theme Bucket 중심으로 진행한다.</p>
+    <div class="conclusion-buckets">
+      <div class="cb-item">① Growth / Healing Tycoon Fantasy</div>
+      <div class="cb-item">② Relationship-driven Fantasy</div>
+      <div class="cb-item">③ Suspense / Thriller <em style="font-size:11px; opacity:0.7;">— 명칭 논의 중</em></div>
+    </div>
+  </div>
+
+  <div class="footnote">WEBTOON — GW Acquisition &amp; Programming · Deep Dive Review</div>
+
+</div>
+</body>
+</html>
